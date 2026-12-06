@@ -1,5 +1,5 @@
 
-1.**헤더 파일**
+# 1.헤더 파일
  (A)**입출력 및 시스템 관련**
   (1) iostream - cin,cout,endl 등 표준 입출력을 담
   (2) fstream - 파일 읽기/쓰기(ifstream, ofstream)를 할 때 사용. 게임의 세이브 데이터를 만들 때 필수
@@ -22,7 +22,7 @@
  (1)  string  - std::string 객체를 다룸
  (2)  memory  - 스마트 포인터(unique_ptr, shared_ptr)를 지원. 메모리 누수를 막을때 사용
  
-**2. 스택(Stack) - LIFO(후입선출)**
+# 2. 스택(Stack) - LIFO(후입선출)
 -가장 나중에 들어온 데이터가 가장 먼저 나간다 
 ```
 stack<int> s;'
@@ -39,7 +39,7 @@ s.empty(); // 비어있는지 확인 (비었으면 1, 아니면 0)
 return 0;
 ```
 
-**3. 큐(Queue) - FIFO(선입선출)**
+# 3. 큐(Queue) - FIFO(선입선출)
 -먼저 들어온 데이터가 먼저 나간다
 ```
 queue<int> q;
@@ -52,7 +52,7 @@ q.size(); // 개수 확인
 q.empty(); // 비었는지 확인
 
 ```
-**4.덱(Deque) - 양방향 큐()**
+# 4.덱(Deque) - 양방향 큐()
 -앞, 뒤 양쪽에서 넣고 뺄 수 있음. std::vector보다 앞쪽 데이터 삭제가 훨씬 빠르다.
 ```
 deque<int> dq;
@@ -64,7 +64,7 @@ dq.front(); // 맨 앞 확인
 dq.back(); // 맨 뒤 확인
 ```
 
-**5.우선순위 큐(Priority Queue)**
+# 5.우선순위 큐(Priority Queue)
 데이터를 넣으면 자동으로 정렬되어 가장 큰 값or작은 값이 항상 맨 위에 옴. + A 알고리즘의 핵심
 
 ```
@@ -79,7 +79,7 @@ cout << pq.top() << endl; // 출력: 30
 pq.pop(); // 30 삭제
 
 ```
-**6.벡터(vector)**
+# 6.벡터(vector)
 
  (1)선언 및 초기화
  std::vector\<int> v1; // 비어있는 벡터 생성
@@ -123,7 +123,7 @@ pq.pop(); // 30 삭제
  auto it = std::find(v.begin(), v.end(), 3); // 특정 값의 위치(Iterator) 찾기
 ```
 
-**5. C++ 입출력 가속기**
+# 5. C++ 입출력 가속기
 
 std::ios::sync_with_stdio(false);
 장점:cin과 cout의 속도를 scanf/printf 급으로 향상
@@ -132,7 +132,7 @@ std::ios::sync_with_stdio(false);
 std::cin.tie(NULL);
 입력받기전 매번 출력을 확인하는 과정을 생략해 응답속도가 최적화.
 
-**6.\n과 std::endl의 비교**
+# 6.\n과 std::endl의 비교
 
 \n
 -속도가 빠름
@@ -144,13 +144,13 @@ std::endl
 -출력이 즉시 기록되어 안전함
 -디버깅이나 실시간 시스템,소량 출력할때 좋음
 
-**7.const 상수**
+# 7.const 상수
 
 ex) bool compare(const Point& a, const Point& b) { ... }
 const 코드가 있다면 const는 이 함수 내에서 상수기 때문에 절대 변할수없음.
 만약 a=10 이런식으로 코드를 짜면 에러가 뜬다.
 
-**8.구조체**
+# 8.구조체
 
 ```
 // 1. 점을 나타내는 구조체 정의
@@ -180,7 +180,7 @@ bool compare(const Point& a, const Point& b) {
 
 10.컨테이너 생성 및 응용
 
-**11.컨테이너 응용**
+# 11.컨테이너 응용
 
 (1)완전 전달
  (a)push_back - 삽입 : 이미 만들어진 객체를 벡터 안으로 밀어넣음
@@ -217,7 +217,7 @@ for(int i = 0; i < N; i++) {
 Member m1(25, "Gemini", 100001);// 3. push_back : "이미 만들어진 데이터(m1)가 있으니까 이
 members.push_back(m1); 건 그냥 집어넣어!"
 
-**12.설계 패러다임(Design Paradigm)** 
+# 12.설계 패러다임(Design Paradigm)
 =>공학이나 프로그래밍에서 **문제를 바라보고 해결하는 근본적인 사고의 틀이나 방식**
 구체적인 기술보다는 이런 종류의 문제는 이런 시각으로 접근하는게 정답이다
 
@@ -279,7 +279,7 @@ int y = 20;
 
 min({x, y, 10, 5}) - 중괄호 {} 로 묶어주기.
 
-**13.멀티셋(multiset)**
+# 13.멀티셋(multiset)
 => 모든 데이터를 정렬(중복 허용)함 
 - 양방향 접근이 가능함(인덱스 접근이 불가능해 반복자(Iterator)로 접근)
 - 레드-블랙 트리 구조로 되어 있음
@@ -386,7 +386,7 @@ ms.erase(20); // 주머니 안의 모든 '20'을 삭제 -> {10, 30}
 
 
 
-**14.자료형(Type)**  ☆☆☆중요!!!☆☆☆
+# 14.자료형(Type)  ☆☆☆중요!!!☆☆☆
 
 - auto - 자료형(Type) 자동으로 지정해줌. 주로 자료형이 너무 길 때 사용
   (ex)
@@ -399,7 +399,7 @@ ms.erase(20); // 주머니 안의 모든 '20'을 삭제 -> {10, 30}
   Q.erase(it)
 ```
   
-**15.깊이 우선 탐색(DFS : Depth First Search) : 일단 끝까지 가봐라**
+# 15.깊이 우선 탐색(DFS : Depth First Search) : 일단 끝까지 가봐라
 - branch 하나를 모두 탐색한 후 다음 branch로 이동하는 방법
 - 재귀함수나 스택으로 구현함
   
@@ -455,7 +455,7 @@ int main() {
   
   
   
-**16.너비 우선 탐색(BFS : Breath First Search) : 내 주변부터 다 봐라**  
+# 16.너비 우선 탐색(BFS : Breath First Search) : 내 주변부터 다 봐라
 - 특정 조건의 최단 경로 알고리즘을 계산할 때 사용
 - 시작 노드를 방문한 후 시작 노드에 있는 가까운 모든 노드들을 우선 탐색(최단 경로 탐색)
 - 큐(Queue)로 구현함.
@@ -519,7 +519,7 @@ int main() {
 ```
 
 
-**17.memset함수**
+# 17.memset함수
 - 메모리의 내용(값)을 원하는 크기만큼 특정 값으로 세팅할 수 있는 함수
 - 
 ```
@@ -529,7 +529,7 @@ memset(배열이름, 채울 값, 배열크기);
 ```
 
 
-**18.소수점 자리 표기**
+# 18.소수점 자리 표기
 
 ```
 #include <iostream>
@@ -555,7 +555,7 @@ int main() {
 ```
 
 
-**19.struct 구조체**
+# 19.struct 구조체
 
 - struct는 기본 접근 제어자가 public임
 - class는 기본 접근 제어자가 private
@@ -565,3 +565,98 @@ int main() {
 isupper - 대문자면 참, 아니면 거짓
 islower - 소문자면 참, 아니면 거짓
 isdigit - 숫자(0~9)면 참, 아니면 거짓
+
+# 20. 행렬(N x M)
+
+
+```
+#include <iostream>
+#include <vector>
+
+int main() {
+    int N, M; // N: 행의 개수, M: 열의 개수
+    std::cin >> N >> M;
+
+    // N개의 행을 만들고, 각 행에 정수 M개를 만든다.
+    std::vector<std::vector<int>> matrix(N, std::vector<int>(M));
+
+    // 입력
+    for (int i = 0; i < N; i++) {       // 행
+        for (int j = 0; j < M; j++) {   // 열
+            std::cin >> matrix[i][j];
+        }
+    }
+
+    // 출력
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            std::cout << matrix[i][j] << ' ';
+        }
+        std::cout << '\n'; // 한 행이 끝나면 줄바꿈
+    }
+
+    return 0;
+}
+```
+정답
+```
+2 3
+1 2 3
+4 5 6
+```
+
+단 
+```
+4 6
+101111
+101010
+101011
+111011
+
+```
+이런식으로 숫자를 붙여서 행렬을 작성하면
+```
+std::vector<std::string> matrix(N);
+```
+문자열로 작성
+
+**(1)정수 행렬 `vector<vector<int>>` ( 모든 행이 똑같을 경우)
+
+```
+std::vector<std::vector<int>> matrix(N, std::vector<int>(M));
+// N행 M열의 정수 행렬 (기본값은 전부 0)
+```
+
+```
+std::vector<int>(M)                 // 정수 M개로 된 한 행 - (1)
+std::vector<std::vector<int>>(N, ...) // (1)행을 N개
+
+// 값 채우기
+std::vector<std::vector<int>> a(N, std::vector<int>(M, 0));  // 전부 0
+std::vector<std::vector<int>> b(N, std::vector<int>(M, -1)); // 전부 -1
+std::vector<std::vector<int>> c(N, std::vector<int>(M, 7));  // 전부 7
+```
+
+만약 각 행의 값이 전부 다르면
+```
+std::vector<std::vector<int>> a = {
+    {1, 2, 3},
+    {4, 2, 3},
+    {1, 5, 3},
+    {3, 2, 8}
+};
+```
+
+직접 초기화하거나
+
+```
+int N = 4, M = 3;
+std::vector<std::vector<int>> a(N, std::vector<int>(M));
+
+for (int r = 0; r < N; r++) {
+    for (int c = 0; c < M; c++) {
+        std::cin >> a[r][c];
+    }
+}
+```
+반복문으로 적용
