@@ -125,7 +125,32 @@ nextAttackTime = Time.time + attackCooldown;
 // nextAttackTime = 5f + 0.35f; (게임 시간이 5.35초가 되기 전까지 공격불가)
 ```
 
+```
+private int number = 10;
+private int health = 100;
+private int score = 80;
 
+// 값 반환
+public int Number => number;
+
+// 연산 결과 반환
+public int DoubleNumber => number * 2;
+
+// 비교 결과 반환
+public bool IsPositive => number > 0;
+
+// 사망 여부 반환
+public bool IsDead => health <= 0;
+
+// 합격 여부 반환
+public bool IsPassed => score >= 60;
+
+// 여러 조건의 비교 결과 반환
+public bool IsValid => number > 0 && number <= 100;
+
+// 메서드의 연산 결과 반환
+public int Multiply(int a, int b) => a * b;
+```
 
 # 11. 서브루틴 (Subroutine)
 
@@ -527,13 +552,16 @@ public int Add(int a, int b) => a + b;
 (1-2) **프로퍼티에서의 사용 방식**
 
 ```
-private int maxHealth = 100;
+private int age = 25;
 
-public int MaxHealth
+public bool IsAdult => age >= 20;
+
+---------------------동일--------------------------------- 
+public bool IsAdult
 {
     get
     {
-        return maxHealth;
+        return age >= 20; // age >= 20이면 true, age < 20이면 false
     }
 }
 ```
